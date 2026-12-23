@@ -4,311 +4,190 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nexo Launcher</title>
-<meta name="description" content="Launcher para Minecraft com uma arena de treino no teu PC: bot com cinco níveis, ping simulado, ranked de LT5 a HT1 e um relatório depois de cada luta. Grátis para Windows.">
+<meta name="claude:search" content="Site de apresentação do Nexo, um launcher de Minecraft com arena de treino de PvP. Na abertura joga-se um duelo contra o bot, com cinco níveis e relatório no fim. Tem a interface do launcher a funcionar, um explorador de kits, um simulador de ranked, um teste de reação e perguntas frequentes. Aspeto escuro, grafite, com renders 3D de Minecraft ao pôr do sol.">
+<meta name="description" content="Launcher para Minecraft com uma arena de treino no teu PC: bot com cinco níveis, ranked de LT5 a HT1 e um relatório depois de cada luta. Experimenta um duelo aqui no site.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Nexo: treina PvP contra um bot com os hábitos dos HT1">
-<meta property="og:description" content="Arena no teu PC, ranked de LT5 a HT1 e um relatório depois de cada luta. Grátis para Windows.">
+<meta property="og:title" content="Nexo: treina PvP contra um bot que luta como os HT1">
+<meta property="og:description" content="Joga um duelo no site, mexe no launcher e descarrega para Windows.">
 <meta property="og:image" content="https://tiagom-inete.github.io/Nexo-Launcher/img/og.png">
 <meta property="og:url" content="https://tiagom-inete.github.io/Nexo-Launcher/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#18191b">
+<meta name="theme-color" content="#141517">
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<a class="skip" href="#conteudo">Saltar para o conteúdo</a>
+<a class="saltar" href="#conteudo">Saltar para o conteúdo</a>
 
-<header class="top">
-  <a class="brand" href="#inicio">
-    <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4 56 18v28L32 60 8 46V18z" stroke-width="5"/><path d="M23 42V22l18 20V22" stroke-width="6"/></svg>
-    <span>Nexo</span>
-  </a>
-  <nav class="nav" aria-label="Secções">
-    <a href="#launcher">Launcher</a>
-    <a href="#arena">Arena</a>
-    <a href="#ranked">Ranked</a>
-    <a href="#modulos">Módulos</a>
-    <a href="#faq">Perguntas</a>
+<header class="topo" id="topo">
+  <a class="marca" href="#inicio"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M32 4 56 18v28L32 60 8 46V18z" stroke-width="5"/><path d="M23 42V22l18 20V22" stroke-width="6"/></svg>Nexo</a>
+  <button class="btn menu" id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Secções">
+    <a href="#launcher">Launcher</a><a href="#bot">O bot</a><a href="#kits">Kits</a><a href="#ranked">Ranked</a><a href="#mod">Mod</a><a href="#modulos">Módulos</a><a href="#perguntas">Perguntas</a>
   </nav>
-  <a class="btn main sm" href="#descarregar">Descarregar</a>
+  <a class="btn cheio" href="#descarregar">Descarregar</a>
 </header>
 
 <main id="conteudo">
-  <section class="hero" id="inicio">
-    <img class="hero-art" src="img/cena.png" width="1280" height="616" alt="Ilustração em píxeis ao pôr do sol: o bot da arena, de nível HT3, salta para um golpe crítico contra o jogador, com uma teia atrás dele e lava ao fundo.">
-    <div class="hero-text">
-      <h1>Treina PvP contra um bot com os hábitos dos HT1</h1>
-      <p>O Nexo é um launcher para Minecraft com uma arena de treino no teu PC: um bot com cinco níveis, ping simulado, ranked de LT5 a HT1 e um relatório depois de cada luta.</p>
+<section class="abertura" id="inicio" data-mode="demo" aria-label="Abertura">
+  <picture id="cenario"><source media="(max-aspect-ratio: 1/1)" srcset="img/abertura-alto.webp"><img src="img/abertura.webp" width="2240" height="1260" fetchpriority="high" alt="Render de um duelo de Minecraft ao pôr do sol: uma jogadora de armadura de diamante corre para o bot, que salta de armadura de netherite e espada no ar."></picture>
+  <canvas id="duelo" tabindex="-1" role="img" aria-label="Duelo visto de lado: tu, de armadura de diamante, contra o bot do Nexo."></canvas>
+  <div class="ab-texto">
+    <h1>Treina PvP contra um bot que luta como os HT1</h1>
+    <p>O Nexo é um launcher para Minecraft com uma arena só tua. Escolhes o nível do bot, lutas, e no fim dizemos-te o que correu mal. Experimenta já aqui.</p>
+    <div class="ab-jogo">
+      <div class="niveis" data-niveis="jogo" role="radiogroup" aria-label="Nível do bot"></div>
+      <div class="linha"><button class="btn cheio grande" id="lutar" data-lutar>Lutar agora</button><a class="btn grande" href="#descarregar">Descarregar para Windows</a></div>
     </div>
-    <div class="hero-cta">
-      <div class="row">
-        <a class="btn main" href="#descarregar">Descarregar para Windows</a>
-        <a class="btn ghost" href="#arena">Como funciona</a>
-      </div>
-      <p class="small">Grátis, para Windows 10 e 11 de 64 bits. Versão <span data-v>1.8.1</span>.</p>
+  </div>
+  <div class="ab-ajuda" aria-hidden="true"><span><kbd>A</kbd><kbd>D</kbd> andar</span><span><kbd>W</kbd> saltar</span><span><kbd>J</kbd> ou rato: bater</span><span>Espera pela barra cheia</span></div>
+  <div class="ab-sair"><button class="btn" id="som" aria-pressed="false">Som desligado</button><button class="btn" data-sair>Sair <kbd>Esc</kbd></button></div>
+  <div class="toques"><div><button data-toque="l" aria-label="Andar para a esquerda">←</button><button data-toque="r" aria-label="Andar para a direita">→</button></div><div><button data-toque="j" aria-label="Saltar">Saltar</button><button data-toque="a" class="bater" aria-label="Bater">Bater</button></div></div>
+  <div class="relatorio" id="relatorio" role="region" aria-label="Relatório da luta"></div>
+  <p class="sr" id="estado" aria-live="polite"></p>
+</section>
+
+<section class="banda" id="launcher">
+  <div class="dentro">
+    <div class="cabeca"><h2>Este é o launcher. Podes mexer.</h2><p>É a interface verdadeira do Nexo a correr nesta página, com dados de exemplo. Abre os teus clientes, conta a sessão a partir do chat e liga a arena quando quiseres treinar.</p></div>
+    <div class="chips" id="visita" role="group" aria-label="Ir para uma página do launcher"></div>
+    <div class="janela" id="janela"><div class="palco" id="palco"><img src="img/launcher.webp" width="1280" height="800" alt="Ecrã Início do Nexo, com a tabela dos clientes, a arena local, a sessão e os módulos ligados."><button class="btn cheio grande" id="abrir">Abrir o launcher aqui</button></div></div>
+    <p class="nota" id="visita-nota">Minecraft Launcher, Lunar, Badlion, Feather, LabyMod, Prism, CurseForge, Modrinth e mais seis. Se o teu não estiver na lista, acrescentas o programa à mão.</p>
+  </div>
+</section>
+
+<section class="banda funda" id="bot">
+  <div class="dentro">
+    <div class="cabeca"><h2>Cinco bots, do que falha ao que não perdoa</h2><p>Cada nível tem a sua reação, a sua mira e os seus hábitos. São os valores que o bot usa na arena, tirados do código.</p></div>
+    <div class="bot-topo"><div class="niveis" data-niveis="ficha" role="radiogroup" aria-label="Nível do bot"></div><p id="bot-frase"></p></div>
+    <div class="bot">
+      <div class="medidas" id="medidas"></div>
+      <figure class="mira"><canvas id="mira" width="560" height="560" role="img" aria-label="Onde caem 60 golpes do bot à volta do alvo"></canvas><figcaption id="mira-nota"></figcaption></figure>
     </div>
-  </section>
-
-  <section class="band" id="launcher">
-    <div class="wrap">
-      <h2>Tudo o que usas para jogar, numa janela</h2>
-      <p class="lead">O Nexo encontra os teus launchers e clientes, abre o jogo com um clique, conta a tua sessão a partir do chat e liga a arena quando quiseres treinar.</p>
-      <figure class="shot wide">
-        <img src="img/app-inicio.webp" width="2440" height="1560" loading="lazy" alt="Ecrã Início do Nexo: tabela dos clientes encontrados com o programa e o último uso, resumo da arena local ligada, sessão com abates e mortes e lista dos módulos ligados.">
-        <figcaption>O ecrã Início do Nexo 1.8.1. Todas as capturas desta página têm dados de exemplo.</figcaption>
-      </figure>
-      <div class="cols">
-        <div>
-          <h3>Os teus clientes</h3>
-          <p>Minecraft Launcher, Lunar Client, Badlion, Feather, LabyMod, Prism, CurseForge, Modrinth e mais seis. Se o teu não estiver na lista, acrescentas o programa à mão.</p>
-        </div>
-        <div>
-          <h3>A sessão enquanto jogas</h3>
-          <p>Abates, mortes, K/D e sequências, lidos do chat do jogo (o ficheiro latest.log) sem mexer no cliente.</p>
-        </div>
-        <div>
-          <h3>Perfis</h3>
-          <p>Guarda conjuntos de módulos e definições, troca de perfil no topo da janela e exporta-o para mandar a um amigo.</p>
-        </div>
-      </div>
+    <div class="reacao" id="reacao">
+      <div><h3>Reages mais depressa do que ele?</h3><p>Clica quando o painel acender. Cinco tentativas, conta a média.</p></div>
+      <button id="luz" class="luz" data-estado="pronto"><b>Começar</b><span>Também podes usar o espaço</span></button>
+      <div class="regua" id="regua" aria-live="polite"></div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section class="band dusk" id="arena">
-    <div class="wrap">
-      <h2>Uma arena só tua, no teu PC</h2>
-      <p class="lead">O Nexo instala o Java 21 e um servidor Paper 1.21.11, verifica os ficheiros e liga tudo em 127.0.0.1. Entras com o cliente de sempre e lutas contra o NexoBot com o kit do modo, até alguém chegar ao FT.</p>
-      <ol class="steps">
-        <li><b>Instala sozinho</b><span>Java 21 (Temurin) e Paper 1.21.11, com verificação SHA-256. Tu só aceitas a EULA do Minecraft.</span></li>
-        <li><b>Entra com o teu cliente</b><span>Adiciona o servidor <code>127.0.0.1:25566</code> para jogar com ping simulado, ou <code>127.0.0.1:25565</code> para entrar direto.</span></li>
-        <li><b>Escreve <code>!luta</code> no chat</b><span>Por exemplo <code>!luta uhc ht2 3</code>. O resultado aparece no jogo e no Nexo.</span></li>
-      </ol>
+<section class="banda" id="kits">
+  <div class="dentro">
+    <div class="cabeca"><h2>Dez modos, com o kit de cada um</h2><p>O bot recebe o mesmo kit que tu. Passa por cima de um item para ver os encantamentos.</p></div>
+    <div class="modos" id="modos" role="tablist" aria-label="Modos"></div>
+    <div class="kit" id="kit" role="tabpanel" tabindex="0"></div>
+  </div>
+</section>
 
-      <h3 class="sub">Cinco níveis, de HT5 a HT1</h3>
-      <div class="scroll">
-        <table class="levels">
-          <thead>
-            <tr><th scope="col">Nível</th><th scope="col">Rating</th><th scope="col">Reação</th><th scope="col"><span class="l">Erro de mira</span><span class="s" aria-hidden="true">Mira</span></th><th scope="col">Críticos</th><th scope="col"><span class="l">Hábitos dos HT1</span><span class="s" aria-hidden="true">Hábitos</span></th></tr>
-          </thead>
-          <tbody>
-            <tr><th scope="row"><span class="tier t5">HT5</span></th><td>1000</td><td>330 ms</td><td>7,5°</td><td>35%</td><td><span class="hab"><span class="bar"><i style="width:0%"></i></span><span>0%</span></span></td></tr>
-            <tr><th scope="row"><span class="tier t4">HT4</span></th><td>1200</td><td>260 ms</td><td>5°</td><td>48%</td><td><span class="hab"><span class="bar"><i style="width:0%"></i></span><span>0%</span></span></td></tr>
-            <tr><th scope="row"><span class="tier t3">HT3</span></th><td>1400</td><td>190 ms</td><td>3°</td><td>62%</td><td><span class="hab"><span class="bar"><i style="width:30%"></i></span><span>30%</span></span></td></tr>
-            <tr><th scope="row"><span class="tier t2">HT2</span></th><td>1600</td><td>130 ms</td><td>1,6°</td><td>80%</td><td><span class="hab"><span class="bar"><i style="width:70%"></i></span><span>70%</span></span></td></tr>
-            <tr><th scope="row"><span class="tier t1">HT1</span></th><td>1800</td><td>85 ms</td><td>0,7°</td><td>92%</td><td><span class="hab"><span class="bar"><i style="width:100%"></i></span><span>100%</span></span></td></tr>
-          </tbody>
-        </table>
-      </div>
-      <div class="cols two">
-        <p>Os hábitos dos HT1 vêm de guias de jogadores do topo: headwebs e web dunks, câmara de tortura no Secret Wars e no UHC, lava e pre-gap no UHC, crit deflect no Sword e cancelar a maçã no NethPot. Entram a partir do HT3 e aparecem quase sempre no HT1.</p>
-        <p>Em todos os níveis o bot faz w-tap, s-tap, jump reset, críticos, strafe e fintas, e volta a sortear as técnicas de meio em meio segundo para não ser previsível. O simulador de ping vai de 0 a 400 ms, com jitter e picos de lag.</p>
-      </div>
+<section class="banda funda" id="ranked">
+  <div class="dentro">
+    <div class="cabeca"><h2>Joga a colocação e vê onde ficavas</h2><p>Cinco jogos por modo, a começar no HT3. Ganhar sobe um nível, perder desce. As contas são as mesmas do launcher.</p></div>
+    <div class="sim">
+      <div class="sim-jogos"><ol id="jogos" class="jogos"></ol><p id="sim-frase" aria-live="polite"></p><div class="linha"><button class="btn cheio" id="ganhei">Ganhei</button><button class="btn" id="perdi">Perdi</button><button class="btn leve" id="anular">Anular</button><button class="btn leve" id="recomecar">Recomeçar</button></div></div>
+      <div class="sim-pontos"><svg id="grafico" role="img" aria-label="Pontos depois de cada jogo"></svg></div>
     </div>
-  </section>
+    <ol class="escada" id="escada" aria-label="Tiers, do mais baixo ao mais alto"></ol>
+    <div class="colunas"><p>Uma vida por jogo, kit de origem e sem ping simulado, para todos jogarem igual. Desistir ou sair conta como derrota. Se o bot ou o servidor caírem, o jogo é anulado.</p><p>É um tier contra o bot do Nexo, não é o MCTiers. Sem licença fica no teu PC. Com licença entras no top 20 de cada modo e no Geral, que soma os pontos dos tiers.</p></div>
+  </div>
+</section>
 
-  <section class="band" id="modos">
-    <div class="wrap">
-      <h2>Dez modos, cada um com o seu kit</h2>
-      <ul class="modes">
-        <li><img src="img/modos/vanilla.png" width="64" height="64" alt=""><b>Vanilla</b><span>Crystal, FT3</span></li>
-        <li><img src="img/modos/uhc.png" width="64" height="64" alt=""><b>UHC</b><span>FT6</span></li>
-        <li><img src="img/modos/pot.png" width="64" height="64" alt=""><b>Pot</b><span>FT5</span></li>
-        <li><img src="img/modos/nethpot.png" width="64" height="64" alt=""><b>NethPot</b><span>FT4</span></li>
-        <li><img src="img/modos/smp.png" width="64" height="64" alt=""><b>SMP</b><span>FT3</span></li>
-        <li><img src="img/modos/sword.png" width="64" height="64" alt=""><b>Sword</b><span>FT6</span></li>
-        <li><img src="img/modos/axe.png" width="64" height="64" alt=""><b>Axe</b><span>FT10</span></li>
-        <li><img src="img/modos/mace.png" width="64" height="64" alt=""><b>Mace</b><span>FT3</span></li>
-        <li><img src="img/modos/spear.png" width="64" height="64" alt=""><b>Spear</b><span>FT3</span></li>
-        <li><img src="img/modos/secretwars.png" width="64" height="64" alt=""><b>Secret Wars</b><span>FT3</span></li>
-      </ul>
-      <p class="note">Podes gravar o teu próprio kit a partir do inventário com <code>!kit gravar</code>. O ranked usa sempre o kit de origem.</p>
+<section class="banda cenario" id="mod">
+  <div class="dentro">
+    <div class="cabeca"><h2>O Nexo também entra no jogo</h2><p>O mod Nexo PvP mede as tuas lutas em qualquer servidor 1.21.11 com Fabric. No fim dá-te a nota e o que corrigir, sem automatizar nada.</p></div>
+    <div class="jogo" id="jogo-mod">
+      <img class="cena" src="img/mod.webp" width="1548" height="810" loading="lazy" alt="">
+      <div class="etiqueta" data-nome="HT2 Kubix"></div>
+      <div class="painel" id="mod-painel"></div>
+      <ul class="placar"><li class="t">DUELOS</li><li>Adversário: <b data-nome="Kubix"></b></li><li>Rank: <b data-nome="Ouro II"></b></li><li>Ping: 34 ms</li></ul>
+      <ul class="conversa"><li><span data-nome="[VIP] Moonvy"></span>: gg</li><li><span data-nome="Pedrinho"></span>: alguém para sword?</li><li><span data-nome="HT2 Kubix"></span>: boa sorte</li></ul>
+      <div class="mod-janela" id="mod-janela" hidden><img src="img/mod-relatorio.webp" width="1600" height="900" loading="lazy" alt="Janela do Nexo dentro do jogo com o relatório de uma luta: nota D, 46 em 100, barras de Golpes e Dano e a lista de erros com o que fazer."></div>
     </div>
-  </section>
+    <div class="comandos"><button class="btn" id="c-streamer" aria-pressed="false">Modo streamer</button><button class="btn" id="c-painel" aria-pressed="true">Painel no ecrã</button><button class="btn" id="c-janela" aria-pressed="false">Relatório no jogo <kbd>N</kbd></button><p id="mod-frase" aria-live="polite"></p></div>
+    <p class="nota">Recriação com nomes inventados. Alguns servidores não deixam mostrar o alcance ou o CPS no ecrã: aí desligas o painel e o relatório continua a ser feito.</p>
+  </div>
+</section>
 
-  <section class="band" id="ranked">
-    <div class="wrap">
-      <h2>Ranked de LT5 a HT1</h2>
-      <p class="lead">Cinco jogos de colocação por modo, a começar contra o HT3: ganhar sobe um nível, perder desce. No fim recebes o tier. Depois, cada jogo sobe ou desce os teus pontos (Elo, com K = 32).</p>
-      <ol class="ladder" aria-label="Tiers, do mais baixo ao mais alto, com os pontos que valem no Geral">
-        <li><span class="tier t5">LT5</span><span>1 pt</span></li>
-        <li><span class="tier t5">HT5</span><span>2 pts</span></li>
-        <li><span class="tier t4">LT4</span><span>3 pts</span></li>
-        <li><span class="tier t4">HT4</span><span>4 pts</span></li>
-        <li><span class="tier t3">LT3</span><span>6 pts</span></li>
-        <li><span class="tier t3">HT3</span><span>10 pts</span></li>
-        <li><span class="tier t2">LT2</span><span>20 pts</span></li>
-        <li><span class="tier t2">HT2</span><span>30 pts</span></li>
-        <li><span class="tier t1l">LT1</span><span>45 pts</span></li>
-        <li><span class="tier t1">HT1</span><span>60 pts</span></li>
-      </ol>
-      <div class="cols two">
-        <p>Uma vida por jogo, kit de origem e sem ping simulado, para todos jogarem igual. Desistir ou sair conta como derrota; se o bot ou o servidor caírem, o jogo é anulado.</p>
-        <p>Sem licença, o teu ranked fica no teu PC. Com licença, entras no top 20 de cada modo e no Geral, que soma os pontos dos tiers de todos os modos.</p>
-      </div>
-      <figure class="shot wide">
-        <img src="img/app-arena.webp" width="2440" height="1560" loading="lazy" alt="Arena de treino do Nexo: cartão Luta contra o bot com os dez modos e os níveis do bot, e cartão Ranked com o tier HT1, 1900 pontos, cinco vitórias e zero derrotas.">
-        <figcaption>A Arena no Nexo: luta contra o bot e o teu ranked no Secret Wars.</figcaption>
-      </figure>
-
-      <div class="report">
-        <figure class="shot">
-          <img src="img/app-relatorio.webp" width="1520" height="1400" loading="lazy" alt="Relatório do treino: nota C, 67 em 100, pontuação por área (mending, escudo e machado, dano, posição, teias, totems, golpes) e uma lista de erros, cada um com números e com o que fazer.">
-        </figure>
-        <div>
-          <h3>Depois de cada luta, um relatório</h3>
-          <p>Uma nota de A a E, a tua pontuação em cada área e os erros que fizeste, cada um com números e com o que fazer da próxima vez. O relatório também diz o que fizeste bem e o que treinar neste kit.</p>
-          <p>Há cerca de 40 erros que o Nexo sabe reconhecer, de golpes sem sprint a mending com o bot em cima de ti. No fim da luta, recebes um resumo no chat do jogo.</p>
-        </div>
-      </div>
+<section class="banda" id="modulos">
+  <div class="dentro">
+    <div class="cabeca"><h2>16 módulos para o dia a dia</h2><p>Os overlays aparecem por cima do jogo. Carrega nas teclas e desenha a tua mira para os veres a trabalhar.</p></div>
+    <div class="oficina">
+      <div class="mira-caixa"><img class="cena" src="img/mira.webp" width="1196" height="756" loading="lazy" alt=""><svg id="of-mira" viewBox="-60 -60 120 120" role="img" aria-label="A tua mira"></svg><div class="teclas" id="teclas"></div><p class="cps"><b id="cps">0</b> CPS<span id="cps-max">máximo 0</span></p></div>
+      <form class="editor" id="editor">
+        <h3>A tua mira</h3>
+        <label>Tamanho<input type="range" id="m-tam" min="2" max="20" value="8"></label>
+        <label>Espaço no meio<input type="range" id="m-esp" min="0" max="14" value="4"></label>
+        <label>Espessura<input type="range" id="m-gro" min="1" max="6" value="2"></label>
+        <fieldset><legend>Cor</legend><div class="cores" id="m-cor"></div></fieldset>
+        <label class="certo"><input type="checkbox" id="m-ponto"> Ponto ao centro</label>
+        <label class="certo"><input type="checkbox" id="m-borda" checked> Contorno escuro</label>
+      </form>
     </div>
-  </section>
+    <div class="lista-mod" id="lista-mod"></div>
+  </div>
+</section>
 
-  <section class="band" id="modulos">
-    <div class="wrap">
-      <h2>16 módulos para o dia a dia</h2>
-      <div class="groups">
-        <div>
-          <h3>Overlays</h3>
-          <ul><li>Teclas no ecrã</li><li>Contador de CPS</li><li>Mira personalizada</li></ul>
-          <p>Aparecem por cima do jogo em modo janela ou sem margens.</p>
-        </div>
-        <div>
-          <h3>Treino</h3>
-          <ul><li>Teste de CPS</li><li>Tempo de reação</li><li>Treino de hotbar</li></ul>
-          <p>Cada exercício guarda o teu recorde.</p>
-        </div>
-        <div>
-          <h3>Sessão e chat</h3>
-          <ul><li>Estatísticas da sessão</li><li>Lembrete de pausa</li><li>Macros de chat</li></ul>
-          <p>As macros só escrevem mensagens no chat, com o jogo aberto e à frente.</p>
-        </div>
-        <div>
-          <h3>Otimizador</h3>
-          <ul><li>Prioridade do jogo</li><li>Plano de energia</li><li>Modo de jogo do Windows</li><li>Sem gravação em segundo plano</li><li>Placa gráfica dedicada</li><li>Nexo leve enquanto jogas</li><li>Esconder ao jogar</li></ul>
-          <p>Mexe só nas tuas definições do Windows e repõe tudo quando fechas o jogo.</p>
-        </div>
-      </div>
-    </div>
-  </section>
+<section class="banda funda" id="seguro">
+  <div class="dentro">
+    <div class="cabeca"><h2>Sem batota e sem mexer no teu jogo</h2></div>
+    <dl class="factos">
+      <div><dt>Nada de combate automático</dt><dd>Não há autoclicker, aim assist nem triggerbot. Os módulos mostram, medem ou treinam.</dd></div>
+      <div><dt>A arena é só tua</dt><dd>O servidor e o bot correm no teu PC e só escutam em <code>127.0.0.1</code>. O ping simulado vai de 0 a 400 ms.</dd></div>
+      <div><dt>Só instala o que precisa</dt><dd>Java 21 da Adoptium e Paper 1.21.11, verificados com SHA-256. Tu só aceitas a EULA do Minecraft.</dd></div>
+      <div><dt>Cada servidor tem as suas regras</dt><dd>As macros de chat e o painel do mod podem não ser permitidos em alguns. Lê as regras de onde jogas.</dd></div>
+    </dl>
+  </div>
+</section>
 
-  <section class="band" id="seguro">
-    <div class="wrap">
-      <h2>Sem batota e sem mexer no teu jogo</h2>
-      <ul class="facts">
-        <li><b>Nada de combate automático.</b> Não há autoclicker, aim assist nem triggerbot. Os módulos mostram, medem ou treinam.</li>
-        <li><b>O teu cliente fica como está.</b> O Nexo abre-o e lê o log do chat. Os overlays são uma janela à parte, por cima do jogo.</li>
-        <li><b>A arena é só tua.</b> O servidor e o bot correm no teu PC e só escutam em 127.0.0.1.</li>
-        <li><b>Só instala o que precisa.</b> Java 21 da Adoptium e Paper da PaperMC, verificados com SHA-256.</li>
-        <li><b>Cada servidor tem as suas regras.</b> A macro de chat, por exemplo, pode não ser permitida em alguns. Lê as regras de onde jogas.</li>
-      </ul>
+<section class="banda" id="perguntas">
+  <div class="dentro perg">
+    <div class="cabeca"><h2>Perguntas frequentes</h2><label class="procura">Procurar<input type="search" id="procura" placeholder="lunar, licença, ping…" autocomplete="off"></label><p id="procura-nota" aria-live="polite"></p></div>
+    <div id="faq">
+      <details><summary>O Nexo é grátis?</summary><p>Sim. Todos os módulos, a arena, o mod e o ranked no teu PC são grátis. A licença só serve para entrares no ranking público, o top 20 de cada modo.</p></details>
+      <details><summary>Funciona com o Lunar, o Badlion ou o Feather?</summary><p>Sim. O Nexo encontra os launchers e clientes que tens instalados e abre-os por ti. Para a arena, entras com o teu cliente de sempre no endereço <code>127.0.0.1:25566</code>.</p></details>
+      <details><summary>Que versão do Minecraft preciso para a arena?</summary><p>Minecraft Java Edition 1.21.11, a versão do servidor Paper que o Nexo instala.</p></details>
+      <details><summary>Como começo uma luta?</summary><p>Liga a arena no Nexo, entra com o teu cliente e escreve <code>!luta</code> no chat. Por exemplo, <code>!luta uhc ht2 3</code> é uma luta de UHC contra o HT2, a 3 vitórias.</p></details>
+      <details><summary>Preciso de internet para treinar?</summary><p>Só na primeira vez, para descarregar o Java 21 e o Paper, e para o ranking público. Depois, a arena e o bot correm no teu PC.</p></details>
+      <details><summary>O Nexo mexe no meu cliente ou instala mods?</summary><p>O launcher não altera o cliente nem o jogo. O mod Nexo PvP é à parte e só é instalado se carregares no botão para isso, na página Lutas.</p></details>
+      <details><summary>O mod funciona no Lunar?</summary><p>Na versão 1.21.11 com Fabric, abres os mods do Lunar e arrastas o ficheiro. O Lunar pode desenhar algumas coisas à maneira dele, por isso confirma o modo streamer antes de abrires uma live.</p></details>
+      <details><summary>Posso ser banido por usar o Nexo?</summary><p>O Nexo não tem módulos de combate automático, e os overlays são uma janela por cima do jogo. Mesmo assim, cada servidor decide as suas regras: as macros de chat e os mods que mostram o alcance ou o CPS podem não ser permitidos em alguns.</p></details>
+      <details><summary>O bot da arena é igual ao deste site?</summary><p>Não. O duelo do site é uma versão simplificada, vista de lado e só com espada. Usa os mesmos valores de reação, falhas, críticos e w-tap por nível, mas o HT5 e o HT4 esperam um pouco mais antes de bater, para dar tempo a quem começa. Na arena, o bot joga os dez modos com teias, cristais, poções, escudo, maça e lança.</p></details>
+      <details><summary>O que vem no relatório?</summary><p>Uma nota de A a E, a pontuação em cada área e os erros, cada um com números e com o que fazer da próxima vez. O Nexo reconhece cerca de 40 erros. O CPS aparece, mas não conta para a nota.</p></details>
+      <details><summary>Que PC preciso?</summary><p>Windows 10 ou 11 de 64 bits. A arena usa 3 GB de memória por omissão (podes escolher 2, 3, 4 ou 6 GB), além do que o teu Minecraft já usa.</p></details>
+      <details><summary>O Windows diz que o ficheiro pode ser perigoso. E agora?</summary><p>O Nexo ainda não tem assinatura digital, por isso o SmartScreen avisa. Carrega em "Mais informações" e depois em "Executar mesmo assim". Descarrega sempre a partir desta página.</p></details>
+      <details><summary>Os overlays não aparecem no jogo.</summary><p>Põe o Minecraft em modo janela ou em ecrã inteiro sem margens. Em ecrã inteiro exclusivo, o Windows não mostra janelas por cima do jogo.</p></details>
+      <details><summary>Onde ficam os meus dados?</summary><p>No teu PC. Com licença, o servidor do ranking recebe só os resultados do ranked: confere a licença, o PC e os tempos, mas não vê a luta. O código do PC (HWID) é calculado no teu computador e nunca sai em bruto.</p></details>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section class="band" id="faq">
-    <div class="wrap">
-      <h2>Perguntas frequentes</h2>
-      <div class="faq">
-        <details>
-          <summary>O Nexo é grátis?</summary>
-          <p>Sim. Todos os módulos, a arena e o ranked no teu PC são grátis. A licença só serve para entrares no ranking público, o top 20 de cada modo.</p>
-        </details>
-        <details>
-          <summary>Funciona com o Lunar, o Badlion ou o Feather?</summary>
-          <p>Sim. O Nexo encontra os launchers e clientes que tens instalados e abre-os por ti. Para a arena, entras com o teu cliente de sempre no endereço <code>127.0.0.1:25566</code>.</p>
-        </details>
-        <details>
-          <summary>Que versão do Minecraft preciso para a arena?</summary>
-          <p>Minecraft Java Edition 1.21.11, a versão do servidor Paper que o Nexo instala.</p>
-        </details>
-        <details>
-          <summary>Preciso de internet para treinar?</summary>
-          <p>Só na primeira vez, para descarregar o Java 21 e o Paper, e para o ranking público. Depois, a arena e o bot correm no teu PC.</p>
-        </details>
-        <details>
-          <summary>O Nexo mexe no meu cliente ou instala mods?</summary>
-          <p>Não. O Nexo não altera o cliente nem o jogo: abre-o, lê o log do chat para as estatísticas e mostra os overlays numa janela por cima.</p>
-        </details>
-        <details>
-          <summary>Posso ser banido por usar o Nexo?</summary>
-          <p>O Nexo não tem módulos de combate automático, e os overlays são uma janela por cima do jogo, como um programa de gravação. Mesmo assim, cada servidor decide as suas regras: a macro de chat, por exemplo, pode não ser permitida em alguns. Lê as regras do servidor onde jogas.</p>
-        </details>
-        <details>
-          <summary>O bot é mesmo difícil?</summary>
-          <p>Depende do nível. O HT5 reage em cerca de 330 ms e falha a mira; o HT1 reage em cerca de 85 ms, prepara críticos em 92% das vezes e usa os hábitos dos HT1. A tabela da secção Arena tem os valores de cada nível.</p>
-        </details>
-        <details>
-          <summary>Como funciona o ranked?</summary>
-          <p>Cinco jogos de colocação por modo, a começar contra o HT3. Ganhar sobe um nível e perder desce. No fim recebes o tier, de LT5 a HT1. Depois, cada jogo sobe ou desce os pontos (Elo, K = 32). Uma vida por jogo, kit de origem e sem ping simulado.</p>
-        </details>
-        <details>
-          <summary>Que PC preciso?</summary>
-          <p>Windows 10 ou 11 de 64 bits. A arena usa 3 GB de memória por omissão (podes escolher 2, 3, 4 ou 6 GB), além do que o teu Minecraft já usa.</p>
-        </details>
-        <details>
-          <summary>O Windows diz que o ficheiro pode ser perigoso. E agora?</summary>
-          <p>O Nexo ainda não tem assinatura digital, por isso o SmartScreen avisa. Carrega em "Mais informações" e depois em "Executar mesmo assim". Descarrega sempre a partir desta página.</p>
-        </details>
-        <details>
-          <summary>Os overlays não aparecem no jogo.</summary>
-          <p>Põe o Minecraft em modo janela ou em ecrã inteiro sem margens. Em ecrã inteiro exclusivo, o Windows não mostra janelas por cima do jogo.</p>
-        </details>
-        <details>
-          <summary>Onde ficam os meus dados?</summary>
-          <p>No teu PC. Com licença, o servidor do ranking recebe só os resultados do ranked: confere a licença, o PC e os tempos, mas não vê a luta. O código do PC (HWID) é calculado no teu computador e nunca sai em bruto.</p>
-        </details>
-        <details>
-          <summary>Como peço ajuda ou dou sugestões?</summary>
-          <p>No nosso <a data-link="discord" href="#descarregar">Discord</a>. Conta o que aconteceu e, se puderes, junta uma captura de ecrã.</p>
-        </details>
-      </div>
-    </div>
-  </section>
-
-  <section class="band dusk" id="descarregar">
-    <div class="wrap">
-      <h2>Descarrega o Nexo</h2>
-      <p class="lead">O instalador cria atalhos no ambiente de trabalho e no Menu Iniciar. A versão portátil abre sem instalar, boa para experimentar.</p>
-      <div class="row dl">
-        <a class="btn main big" data-link="instalador" href="#descarregar">Instalador <small data-file="setup">NexoSetup-1.8.1.exe</small></a>
-        <a class="btn ghost big" data-link="portatil" href="#descarregar">Versão portátil <small data-file="portable">Nexo-Launcher-1.8.1.exe</small></a>
-      </div>
-      <p class="small" id="sem-links" hidden>Os ficheiros ainda não estão publicados.</p>
-      <div class="cols two">
-        <div>
-          <h3>Precisas de</h3>
-          <ul class="plain">
-            <li>Windows 10 ou 11 de 64 bits.</li>
-            <li>Minecraft Java Edition 1.21.11 para entrar na arena, com o cliente que já usas.</li>
-            <li>Memória livre para a arena: 3 GB por omissão.</li>
-          </ul>
-        </div>
-        <div>
-          <h3>Se o Windows avisar</h3>
-          <p>O SmartScreen avisa porque o Nexo ainda não tem assinatura digital. Carrega em "Mais informações" e depois em "Executar mesmo assim".</p>
-        </div>
-      </div>
-    </div>
-  </section>
+<section class="banda fim" id="descarregar">
+  <img class="cena" src="img/bots.webp" width="1926" height="989" loading="lazy" alt="Os cinco bots do Nexo lado a lado, do HT5 com armadura de couro ao HT1 com netherite.">
+  <div class="dentro">
+    <h2>Descarrega o Nexo</h2>
+    <p>Versão <span data-v>1.9.4</span>, para Windows 10 e 11 de 64 bits. Grátis.</p>
+    <div class="linha"><a class="btn cheio grande" data-link="instalador" href="#descarregar">Instalador <small data-ficheiro="setup"></small></a><a class="btn grande" data-link="portatil" href="#descarregar">Versão portátil <small data-ficheiro="portable"></small></a></div>
+    <p class="nota" id="sem-links" hidden>Os ficheiros ainda não estão publicados.</p>
+    <p class="nota" id="outro-so" hidden>Parece que não estás no Windows. O Nexo só corre no Windows, por isso abre esta página no PC onde jogas.</p>
+  </div>
+</section>
 </main>
 
-<footer class="foot">
-  <div class="wrap">
-    <a class="brand" href="#inicio">
-      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4 56 18v28L32 60 8 46V18z" stroke-width="5"/><path d="M23 42V22l18 20V22" stroke-width="6"/></svg>
-      <span>Nexo</span>
-    </a>
-    <nav aria-label="Ligações">
-      <a data-link="discord" href="#">Discord</a>
-      <a data-link="tiktok" href="#">TikTok</a>
-      <a data-link="loja" href="#">Loja</a>
-      <a href="#faq">Perguntas frequentes</a>
-    </nav>
-    <p>O Nexo não é um produto oficial do Minecraft. Não é aprovado nem está associado à Mojang ou à Microsoft.</p>
-    <p>© 2026 Nexo</p>
+<footer class="rodape">
+  <div class="dentro">
+    <a class="marca" href="#inicio"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M32 4 56 18v28L32 60 8 46V18z" stroke-width="5"/><path d="M23 42V22l18 20V22" stroke-width="6"/></svg>Nexo</a>
+    <nav aria-label="Ligações"><a data-link="discord" href="#">Discord</a><a data-link="tiktok" href="#">TikTok</a><a data-link="loja" href="#">Loja</a><a href="https://github.com/TiagoM-inete/Nexo-Launcher">GitHub</a><a href="#perguntas">Perguntas</a></nav>
+    <p>O Nexo não é um produto oficial do Minecraft. Não é aprovado nem está associado à Mojang ou à Microsoft. © 2026 Nexo. Os renders usam texturas do Minecraft, que são da Mojang.</p>
   </div>
 </footer>
 
 <script src="config.js"></script>
-<script src="site.js"></script>
+<script src="js/data.js"></script>
+<script src="js/tiers.js"></script>
+<script src="js/duelo.js"></script>
+<script src="js/cena.js"></script>
+<script src="js/frames.js"></script>
+<script src="js/jogo.js"></script>
+<script src="js/site.js"></script>
 </body>
 </html>
