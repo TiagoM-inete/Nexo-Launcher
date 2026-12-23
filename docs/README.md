@@ -9,8 +9,6 @@ Site estático do Nexo Launcher (HTML, CSS e JavaScript, sem servidor e sem depe
 | `styles.css` | O visual |
 | `js/data.js` | Níveis, kits e módulos. Gerado pelo código do launcher com `node scripts/site-data.js` |
 | `js/tiers.js` | As contas do ranked, iguais às do launcher |
-| `js/duelo.js` | As regras do duelo e o bot |
-| `js/cena.js`, `js/jogo.js`, `js/frames.js` | O desenho, os comandos e os frames do duelo |
 | `js/site.js` | As outras interações |
 | `launcher/` | A interface verdadeira do launcher, com dados de exemplo. Gerada com `node scripts/build-preview.js` e `node scripts/site-launcher.js` |
 | `fonts/` | Instrument Sans e JetBrains Mono, com as licenças (têm de ir junto) |

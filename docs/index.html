@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nexo Launcher</title>
-<meta name="claude:search" content="Site de apresentação do Nexo, um launcher de Minecraft com arena de treino de PvP. Na abertura joga-se um duelo contra o bot, com cinco níveis e relatório no fim. Tem a interface do launcher a funcionar, um explorador de kits, um simulador de ranked, um teste de reação e perguntas frequentes. Aspeto escuro, grafite, com renders 3D de Minecraft ao pôr do sol.">
-<meta name="description" content="Launcher para Minecraft com uma arena de treino no teu PC: bot com cinco níveis, ranked de LT5 a HT1 e um relatório depois de cada luta. Experimenta um duelo aqui no site.">
+<meta name="claude:search" content="Site de apresentação do Nexo, um launcher de Minecraft com arena de treino de PvP. Tem a interface do launcher a funcionar, um explorador de kits, um simulador de ranked, um teste de reação e perguntas frequentes. Aspeto escuro, grafite, com renders 3D de Minecraft ao pôr do sol.">
+<meta name="description" content="Launcher para Minecraft com uma arena de treino no teu PC: bot com cinco níveis, ranked de LT5 a HT1 e um relatório depois de cada luta. Experimenta a interface aqui no site.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Nexo: treina PvP contra um bot que luta como os HT1">
-<meta property="og:description" content="Joga um duelo no site, mexe no launcher e descarrega para Windows.">
+<meta property="og:description" content="Mexe no launcher aqui no site e descarrega para Windows.">
 <meta property="og:image" content="https://tiagom-inete.github.io/Nexo-Launcher/img/og.png">
 <meta property="og:url" content="https://tiagom-inete.github.io/Nexo-Launcher/">
 <meta name="twitter:card" content="summary_large_image">
@@ -29,22 +29,13 @@
 </header>
 
 <main id="conteudo">
-<section class="abertura" id="inicio" data-mode="demo" aria-label="Abertura">
+<section class="abertura" id="inicio" aria-label="Abertura">
   <picture id="cenario"><source media="(max-aspect-ratio: 1/1)" srcset="img/abertura-alto.webp"><img src="img/abertura.webp" width="2240" height="1260" fetchpriority="high" alt="Render de um duelo de Minecraft ao pôr do sol: uma jogadora de armadura de diamante corre para o bot, que salta de armadura de netherite e espada no ar."></picture>
-  <canvas id="duelo" tabindex="-1" role="img" aria-label="Duelo visto de lado: tu, de armadura de diamante, contra o bot do Nexo."></canvas>
   <div class="ab-texto">
     <h1>Treina PvP contra um bot que luta como os HT1</h1>
-    <p>O Nexo é um launcher para Minecraft com uma arena só tua. Escolhes o nível do bot, lutas, e no fim dizemos-te o que correu mal. Experimenta já aqui.</p>
-    <div class="ab-jogo">
-      <div class="niveis" data-niveis="jogo" role="radiogroup" aria-label="Nível do bot"></div>
-      <div class="linha"><button class="btn cheio grande" id="lutar" data-lutar>Lutar agora</button><a class="btn grande" href="#descarregar">Descarregar para Windows</a></div>
-    </div>
+    <p>O Nexo é um launcher para Minecraft com uma arena só tua. Escolhes o nível do bot, lutas, e no fim dizemos-te o que correu mal.</p>
+    <div class="linha"><a class="btn cheio grande" href="#descarregar">Descarregar para Windows</a><a class="btn grande" href="#launcher">Ver o launcher</a></div>
   </div>
-  <div class="ab-ajuda" aria-hidden="true"><span><kbd>A</kbd><kbd>D</kbd> andar</span><span><kbd>W</kbd> saltar</span><span><kbd>J</kbd> ou rato: bater</span><span>Espera pela barra cheia</span></div>
-  <div class="ab-sair"><button class="btn" id="som" aria-pressed="false">Som desligado</button><button class="btn" data-sair>Sair <kbd>Esc</kbd></button></div>
-  <div class="toques"><div><button data-toque="l" aria-label="Andar para a esquerda">←</button><button data-toque="r" aria-label="Andar para a direita">→</button></div><div><button data-toque="j" aria-label="Saltar">Saltar</button><button data-toque="a" class="bater" aria-label="Bater">Bater</button></div></div>
-  <div class="relatorio" id="relatorio" role="region" aria-label="Relatório da luta"></div>
-  <p class="sr" id="estado" aria-live="polite"></p>
 </section>
 
 <section class="banda" id="launcher">
@@ -59,7 +50,7 @@
 <section class="banda funda" id="bot">
   <div class="dentro">
     <div class="cabeca"><h2>Cinco bots, do que falha ao que não perdoa</h2><p>Cada nível tem a sua reação, a sua mira e os seus hábitos. São os valores que o bot usa na arena, tirados do código.</p></div>
-    <div class="bot-topo"><div class="niveis" data-niveis="ficha" role="radiogroup" aria-label="Nível do bot"></div><p id="bot-frase"></p></div>
+    <div class="bot-topo"><div class="niveis" id="nivel" role="radiogroup" aria-label="Nível do bot"></div><p id="bot-frase"></p></div>
     <div class="bot">
       <div class="medidas" id="medidas"></div>
       <figure class="mira"><canvas id="mira" width="560" height="560" role="img" aria-label="Onde caem 60 golpes do bot à volta do alvo"></canvas><figcaption id="mira-nota"></figcaption></figure>
@@ -151,7 +142,6 @@
       <details><summary>O Nexo mexe no meu cliente ou instala mods?</summary><p>O launcher não altera o cliente nem o jogo. O mod Nexo PvP é à parte e só é instalado se carregares no botão para isso, na página Lutas.</p></details>
       <details><summary>O mod funciona no Lunar?</summary><p>Na versão 1.21.11 com Fabric, abres os mods do Lunar e arrastas o ficheiro. O Lunar pode desenhar algumas coisas à maneira dele, por isso confirma o modo streamer antes de abrires uma live.</p></details>
       <details><summary>Posso ser banido por usar o Nexo?</summary><p>O Nexo não tem módulos de combate automático, e os overlays são uma janela por cima do jogo. Mesmo assim, cada servidor decide as suas regras: as macros de chat e os mods que mostram o alcance ou o CPS podem não ser permitidos em alguns.</p></details>
-      <details><summary>O bot da arena é igual ao deste site?</summary><p>Não. O duelo do site é uma versão simplificada, vista de lado e só com espada. Usa os mesmos valores de reação, falhas, críticos e w-tap por nível, mas o HT5 e o HT4 esperam um pouco mais antes de bater, para dar tempo a quem começa. Na arena, o bot joga os dez modos com teias, cristais, poções, escudo, maça e lança.</p></details>
       <details><summary>O que vem no relatório?</summary><p>Uma nota de A a E, a pontuação em cada área e os erros, cada um com números e com o que fazer da próxima vez. O Nexo reconhece cerca de 40 erros. O CPS aparece, mas não conta para a nota.</p></details>
       <details><summary>Que PC preciso?</summary><p>Windows 10 ou 11 de 64 bits. A arena usa 3 GB de memória por omissão (podes escolher 2, 3, 4 ou 6 GB), além do que o teu Minecraft já usa.</p></details>
       <details><summary>O Windows diz que o ficheiro pode ser perigoso. E agora?</summary><p>O Nexo ainda não tem assinatura digital, por isso o SmartScreen avisa. Carrega em "Mais informações" e depois em "Executar mesmo assim". Descarrega sempre a partir desta página.</p></details>
@@ -184,10 +174,6 @@
 <script src="config.js"></script>
 <script src="js/data.js"></script>
 <script src="js/tiers.js"></script>
-<script src="js/duelo.js"></script>
-<script src="js/cena.js"></script>
-<script src="js/frames.js"></script>
-<script src="js/jogo.js"></script>
 <script src="js/site.js"></script>
 </body>
 </html>

@@ -1,7 +1,8 @@
 /* Nexo — as partes interativas do site, uma por secção. */
 (function () {
   'use strict';
-  const S = window.NEXO_SITE, DT = window.NEXO_DATA, T = window.NexoTiers, { LEVEL } = window.NexoCena;
+  const S = window.NEXO_SITE, DT = window.NEXO_DATA, T = window.NexoTiers;
+  const LEVEL = { HT5: '#b9bbc1', HT4: '#9fb4cc', HT3: '#e0a274', HT2: '#e4e7ee', HT1: '#f2cd5c' };
   const $ = (s, r) => (r || document).querySelector(s), $$ = (s, r) => [...(r || document).querySelectorAll(s)];
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const IDS = ['HT5', 'HT4', 'HT3', 'HT2', 'HT1'];
@@ -24,6 +25,17 @@
     $('#sem-links').hidden = !missing;
     const ua = navigator.userAgent;
     $('#outro-so').hidden = /Windows/.test(ua);
+  });
+
+  // ---------- abertura: o rato inclina o render ----------
+  part('abertura', () => {
+    const hero = $('#inicio'), pic = $('#cenario');
+    if (still) return;
+    hero.addEventListener('pointermove', e => {
+      if (e.pointerType === 'touch') return;
+      const q = hero.getBoundingClientRect();
+      pic.style.transform = `scale(1.045) translate(${((0.5 - (e.clientX - q.left) / q.width) * 1.8).toFixed(2)}%, ${((0.5 - (e.clientY - q.top) / q.height) * 1.6).toFixed(2)}%)`;
+    });
   });
 
   // ---------- topo ----------
@@ -122,8 +134,16 @@
       drawAim(n, col);
       if (!still) timer = setInterval(() => { n += 2; drawAim(n, col); if (n >= 60) clearInterval(timer); }, 30);
     }
-    document.addEventListener('nivel', e => { show(e.detail); });
-    show(window.NexoJogo.level);
+    const pick = $('#nivel');
+    const choose = (id, focus) => { pick.innerHTML = IDS.map(x => `<button type="button" role="radio" aria-checked="${x === id}" class="tier ${x}" data-id="${x}" tabindex="${x === id ? 0 : -1}">${x}</button>`).join(''); if (focus) $('[aria-checked=true]', pick).focus(); show(id); };
+    pick.addEventListener('click', e => { const b = e.target.closest('[data-id]'); if (b) choose(b.dataset.id, true); });
+    pick.addEventListener('keydown', e => {
+      const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key], b = e.target.closest('[data-id]');
+      if (!d || !b) return;
+      e.preventDefault();
+      choose(IDS[(IDS.indexOf(b.dataset.id) + d + 5) % 5], true);
+    });
+    choose('HT5');
   });
 
   // ---------- teste de reação ----------
@@ -236,7 +256,7 @@
     press('#c-streamer', on => { streamer = on; names(); paint(); say(on ? 'Os nomes dos outros e os ranks passam a ???, só no teu ecrã.' : 'Os nomes voltaram.'); });
     press('#c-painel', on => { panel.hidden = !on; say(on ? 'O painel mostra os teus números durante a luta.' : 'Sem painel, o relatório continua a ser feito.'); });
     press('#c-janela', on => { $('#mod-janela').hidden = !on; say(on ? 'A tecla N abre a página Lutas e o relatório sem saíres do jogo.' : ''); });
-    addEventListener('keydown', e => { if (vis && e.code === 'KeyN' && !e.repeat && !e.ctrlKey && !e.metaKey && !/^(INPUT|TEXTAREA)$/.test(e.target.tagName) && window.NexoJogo.mode !== 'play') $('#c-janela').click(); });
+    addEventListener('keydown', e => { if (vis && e.code === 'KeyN' && !e.repeat && !e.ctrlKey && !e.metaKey && !/^(INPUT|TEXTAREA)$/.test(e.target.tagName)) $('#c-janela').click(); });
     names();
     paint();
   });
@@ -252,7 +272,7 @@
     const io = new IntersectionObserver(e => { vis = e[0].isIntersecting; }, { threshold: 0.4 });
     io.observe($('.oficina'));
     const typing = e => /^(INPUT|TEXTAREA|BUTTON|SUMMARY|A)$/.test(e.target.tagName) && e.target.tagName !== 'BODY';
-    addEventListener('keydown', e => { const k = CODE[e.code]; if (!vis || !k || window.NexoJogo.mode === 'play') return; light(k, true); if (k === 'sp' && !typing(e)) e.preventDefault(); });
+    addEventListener('keydown', e => { const k = CODE[e.code]; if (!vis || !k) return; light(k, true); if (k === 'sp' && !typing(e)) e.preventDefault(); });
     addEventListener('keyup', e => { const k = CODE[e.code]; if (k) light(k, false); });
     addEventListener('blur', () => $$('.on', box).forEach(b => b.classList.remove('on')));
     const click = right => { const n = performance.now(); clicks.push(n); light(right ? 'rmb' : 'lmb', true); setTimeout(() => light(right ? 'rmb' : 'lmb', false), 90); count(); };
