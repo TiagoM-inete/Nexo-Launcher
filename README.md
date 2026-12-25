@@ -1,16 +1,13 @@
 # Nexo Launcher
 
-Launcher de Minecraft para Windows com uma arena de treino de PvP no teu PC: um bot com cinco níveis (HT5 a HT1), ping simulado, ranked contra o bot e um relatório depois de cada luta.
+Minecraft launcher for Windows with a PvP training arena on your own PC: a bot with five levels (HT5 to HT1), simulated ping, ranked against the bot and a report after every fight.
 
-**Site:** https://tiagom-inete.github.io/Nexo-Launcher/
+**Site:** https://nexo.nexopvp.workers.dev/
 
-## Descarregar
+## Download
 
-Os ficheiros para Windows 10 e 11 (64 bits) vão estar nas [Releases](https://github.com/TiagoM-inete/Nexo-Launcher/releases).
+The files for Windows 10 and 11 (64-bit) will be in the [Releases](https://github.com/TiagoM-inete/Nexo-Launcher/releases).
 
-## Este repositório
+The `docs/` folder only sends old links to the new site.
 
-- `docs/`: o site, publicado pelo GitHub Pages. As ligações de download, do Discord e do TikTok mudam-se em `docs/config.js`; o `docs/README.md` explica tudo.
-- As letras em `docs/fonts/` têm a sua própria licença (SIL Open Font License), que está junto delas.
-
-O Nexo não é um produto oficial do Minecraft. Não é aprovado nem está associado à Mojang ou à Microsoft.
+Nexo is not an official Minecraft product. It is not approved by or associated with Mojang or Microsoft.
